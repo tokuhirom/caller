@@ -34,3 +34,5 @@ normal approach.
 ## How it works?
 
 This library calls private API in JDK. If it's unavailable, Caller class fallbacks to normal `new Throwable().getStackTrace()`.
+
+The private API (`Throwable.getStackTraceElement`) only exists up to Java 8. On Java 9 and later this library always uses the fallback, so use `java.lang.StackWalker` there instead.
