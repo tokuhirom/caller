@@ -5,13 +5,8 @@
  */
 package me.geso.caller;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import org.junit.Test;
 import static org.junit.Assert.*;
-import me.geso.nanobench.Benchmark;
 
 /**
  *
@@ -35,32 +30,6 @@ public class CallerTest {
 			// run test again.
 			testit();
 		}
-	}
-
-	@Test
-	public void testBenchmark() throws Exception {
-		Caller.initialized = false;
-		if (!Caller.privateMethodAvailable()) {
-			System.out.println("Reflection unavailable in your environment...");
-			return;
-		}
-
-		new Benchmark().add("normal", new Benchmark.Code() {
-			@SuppressWarnings("ThrowableInstanceNotThrown")
-			@Override
-			public void run() {
-				StackTraceElement e = new Throwable().getStackTrace()[1];
-			}
-		}).add("Reflection", new Benchmark.Code() {
-			@Override
-			public void run() {
-				try {
-					Caller.caller(0);
-				} catch (Caller.CallerExcetion ex) {
-					Logger.getLogger(CallerTest.class.getName()).log(Level.SEVERE, null, ex);
-				}
-			}
-		}).runByTime(1).timethese().cmpthese();
 	}
 
 	private void testit() throws Caller.CallerExcetion {

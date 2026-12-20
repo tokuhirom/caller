@@ -1,6 +1,25 @@
 caller
 ======
 
+> [!WARNING]
+> **This repository is archived and no longer maintained.**
+>
+> The private API this library relies on (`Throwable.getStackTraceElement`) was removed in Java 9,
+> so on any modern JDK it only falls back to the slow `new Throwable().getStackTrace()`.
+> Use the standard [`java.lang.StackWalker`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackWalker.html) (Java 9+) instead:
+>
+> ```java
+> // The caller of the current method (equivalent to Caller.caller(1))
+> StackWalker.StackFrame frame = StackWalker.getInstance()
+>         .walk(s -> s.skip(1).findFirst())
+>         .orElseThrow(IllegalStateException::new);
+> frame.getClassName();
+> frame.getMethodName();
+>
+> // Only the calling class
+> Class<?> callerClass = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).getCallerClass();
+> ```
+
 Get the caller information really fast!
 
 ```
@@ -34,3 +53,5 @@ normal approach.
 ## How it works?
 
 This library calls private API in JDK. If it's unavailable, Caller class fallbacks to normal `new Throwable().getStackTrace()`.
+
+The private API (`Throwable.getStackTraceElement`) only exists up to Java 8. On Java 9 and later this library always uses the fallback, so use `java.lang.StackWalker` there instead.

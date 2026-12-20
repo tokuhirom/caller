@@ -40,7 +40,8 @@ public class Caller {
 		try {
 			initializeReflectionStrategy();
 		} catch (NoSuchMethodException ex) {
-			Logger.getLogger(Caller.class.getName()).log(Level.SEVERE, null, "Throwable.getStackTraceElement is not available: " + ex);
+			// Expected on JDK 9+, where Throwable.getStackTraceElement was removed.
+			Logger.getLogger(Caller.class.getName()).log(Level.FINE, "Throwable.getStackTraceElement is not available; falling back to getStackTrace()", ex);
 		} finally {
 			initialized = true;
 		}
